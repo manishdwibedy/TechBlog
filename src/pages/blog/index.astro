@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BlogCard from "../../components/BlogCard.astro";
+import { getCollection } from "astro:content";
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const categories = [...new Set(posts.map(p => p.data.category))].sort();
+---
+<BaseLayout title="Articles | Manish" description="Technical articles, implementation notes and experiments.">
+  <section class="page-hero"><div class="container"><div class="eyebrow">The notebook / 001—∞</div><h1>Articles & field notes</h1><p>Practical explorations of ideas, systems and tools. Search the archive or filter by topic.</p></div></section>
+  <section class="section"><div class="container">
+    <div class="toolbar">
+      <input class="search-input" id="post-search" type="search" placeholder="Search articles, topics, tags..." aria-label="Search articles" />
+      <select class="filter-select" id="category-filter" aria-label="Filter by category"><option value="">All topics</option>{categories.map(c => <option value={c}>{c}</option>)}</select>
+    </div>
+    <div class="post-grid" id="post-grid">
+      {posts.map(post => <div class="post-result" data-search={`${post.data.title} ${post.data.description} ${post.data.tags.join(" ")} ${post.data.category}`.toLowerCase()} data-category={post.data.category}><BlogCard post={post} /></div>)}
+    </div>
+    <div class="empty" id="no-results" hidden>No articles match that search yet.</div>
+    <p class="meta" style="margin-top:22px">{posts.length} PUBLISHED ARTICLE{posts.length === 1 ? "" : "S"}</p>
+  </div></section>
+  <script>
+    const search = document.querySelector("#post-search");
+    const filter = document.querySelector("#category-filter");
+    const results = [...document.querySelectorAll(".post-result")];
+    const empty = document.querySelector("#no-results");
+    const params = new URLSearchParams(location.search);
+    if (params.get("category")) filter.value = params.get("category");
+    function update() {
+      const q = search.value.toLowerCase().trim();
+      let count = 0;
+      results.forEach(el => {
+        const show = el.dataset.search.includes(q) && (!filter.value || el.dataset.category === filter.value);
+        el.hidden = !show;
+        if (show) count++;
+      });
+      empty.hidden = count !== 0;
+    }
+    search.addEventListener("input", update);
+    filter.addEventListener("change", update);
+    update();
+  </script>
+</BaseLayout>
