@@ -18,46 +18,53 @@ const categories = [...new Set(posts.map(p => p.data.category))].sort();
     <div class="empty" id="no-results" hidden>No articles match that search yet.</div>
     <p class="meta" style="margin-top:22px">{posts.length} PUBLISHED ARTICLE{posts.length === 1 ? "" : "S"}</p>
   </div></section>
+    
     <script>
-    const search = document.querySelector<HTMLInputElement>("#post-search");
-    const filter = document.querySelector<HTMLSelectElement>("#category-filter");
-    const results = Array.from(
-      document.querySelectorAll<HTMLElement>(".post-result")
-    );
-    const empty = document.querySelector<HTMLElement>("#no-results");
+  const search = document.querySelector<HTMLInputElement>("#post-search");
+  const filter = document.querySelector<HTMLSelectElement>("#category-filter");
+  const results = Array.from(
+    document.querySelectorAll<HTMLElement>(".post-result")
+  );
+  const empty = document.querySelector<HTMLElement>("#no-results");
 
-    if (search && filter && empty) {
-      const params = new URLSearchParams(location.search);
-      const category = params.get("category");
+  if (search && filter && empty) {
+    // Capture narrowed, non-null references for the update function.
+    const searchInput = search;
+    const categoryFilter = filter;
+    const emptyMessage = empty;
 
-      if (category) {
-        filter.value = category;
-      }
+    const params = new URLSearchParams(location.search);
+    const category = params.get("category");
 
-      function update() {
-        const q = search.value.toLowerCase().trim();
-        let count = 0;
-
-        results.forEach((el) => {
-          const searchText = el.dataset.search ?? "";
-          const categoryName = el.dataset.category ?? "";
-
-          const show =
-            searchText.includes(q) &&
-            (!filter.value || categoryName === filter.value);
-
-          el.hidden = !show;
-
-          if (show) count++;
-        });
-
-        empty.hidden = count !== 0;
-      }
-
-      search.addEventListener("input", update);
-      filter.addEventListener("change", update);
-
-      update();
+    if (category) {
+      categoryFilter.value = category;
     }
-  </script>
+
+    function update() {
+      const q = searchInput.value.toLowerCase().trim();
+      let count = 0;
+
+      results.forEach((el) => {
+        const searchText = el.dataset.search ?? "";
+        const categoryName = el.dataset.category ?? "";
+
+        const show =
+          searchText.includes(q) &&
+          (!categoryFilter.value ||
+            categoryName === categoryFilter.value);
+
+        el.hidden = !show;
+
+        if (show) count++;
+      });
+
+      emptyMessage.hidden = count !== 0;
+    }
+
+    searchInput.addEventListener("input", update);
+    categoryFilter.addEventListener("change", update);
+
+    update();
+  }
+</script>
 </BaseLayout>
