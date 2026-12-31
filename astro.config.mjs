@@ -3,7 +3,7 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: "http://blog.manishd.dev",
+  site: "https://blog.manishd.dev",
   integrations: [mdx(), sitemap()],
   markdown: {
     shikiConfig: {
