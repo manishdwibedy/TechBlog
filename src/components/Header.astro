@@ -1,19 +1,19 @@
 ---
 const path = Astro.url.pathname;
 const links = [
-  { href: "/TechBlog/", label: "Home" },
-  { href: "/TechBlog/blog/", label: "Articles" },
-  { href: "/TechBlog/projects/", label: "Projects" },
-  { href: "/TechBlog/about/", label: "About" }
+  { href: "/", label: "Home" },
+  { href: "/blog/", label: "Articles" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/about/", label: "About" }
 ];
 ---
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/TechBlog/" aria-label="TechBlog home">
+    <a class="brand" href="/" aria-label="TechBlog home">
       <span class="brand-mark">&lt;/&gt;</span><span class="brand-name">manish<span style="color:var(--accent)">.dev</span></span>
     </a>
     <nav class="nav" aria-label="Main navigation">
-      {links.map((link) => <a class:list={["nav-link", { active: path === link.href || (link.href !== "/TechBlog/" && path.startsWith(link.href)) }]} href={link.href}>{link.label}</a>)}
+      {links.map((link) => <a class:list={["nav-link", { active: path === link.href || (link.href !== "/" && path.startsWith(link.href)) }]} href={link.href}>{link.label}</a>)}
       <button class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">◐</button>
     </nav>
   </div>

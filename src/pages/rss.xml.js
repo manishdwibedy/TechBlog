@@ -11,7 +11,7 @@ export async function GET(context) {
       title: post.data.title,
       description: post.data.description,
       pubDate: post.data.pubDate,
-      link: `/TechBlog/blog/${post.id.replace(/\.(md|mdx)$/, "")}/`
+      link: `/blog/${post.id.replace(/\.(md|mdx)$/, "")}/`
     }))
   });
 }

@@ -16,8 +16,8 @@ const { title, description, pubDate, updatedDate, author, category, tags } = pos
       <h1>{title}</h1>
       <p class="lede">{description}</p>
       <div class="meta"><span>By {author}</span><span>·</span><time datetime={pubDate.toISOString()}>{pubDate.toLocaleDateString("en", { year: "numeric", month: "long", day: "numeric" })}</time>{updatedDate && <span>· Updated {updatedDate.toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" })}</span>}</div>
-      <div class="tag-list">{tags.map(tag => <a class="tag" href={`/TechBlog/blog/?q=${encodeURIComponent(tag)}`}>#{tag}</a>)}</div>
+      <div class="tag-list">{tags.map(tag => <a class="tag" href={`/blog/?q=${encodeURIComponent(tag)}`}>#{tag}</a>)}</div>
     </div></header>
-    <div class="article-wrap prose"><Content /><hr /><div class="callout"><strong>Found this useful?</strong><p>Share it with someone exploring the same topic, or browse more <a href="/TechBlog/blog/">engineering notes</a>.</p></div><a class="text-link" href="/TechBlog/blog/">← BACK TO ALL ARTICLES</a></div>
+    <div class="article-wrap prose"><Content /><hr /><div class="callout"><strong>Found this useful?</strong><p>Share it with someone exploring the same topic, or browse more <a href="/blog/">engineering notes</a>.</p></div><a class="text-link" href="/blog/">← BACK TO ALL ARTICLES</a></div>
   </article>
 </BaseLayout>
