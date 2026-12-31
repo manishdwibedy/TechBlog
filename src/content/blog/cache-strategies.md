@@ -13,7 +13,7 @@ Caching is easy to describe and surprisingly easy to get wrong. The key design q
 
 ## Cache-aside
 
-In cache-aside, the application owns cache population.
+In cache-aside, the application will own the cache population.
 
 1. Read from the cache.
 2. On a miss, load from the database.
